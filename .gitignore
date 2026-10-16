@@ -1,0 +1,38 @@
+# --- dane i wyniki treningu (za duże na GitHuba; notebook pobiera dane sam) ---
+data/
+outputs/
+emissions.csv
+*.h5
+*.keras
+saved_model/
+
+# --- Python / Jupyter ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# --- Android Studio / Gradle ---
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# --- filmy (wrzucamy na dysk, link w docs/README.md) ---
+*.mp4
+*.mov
+
+# --- system ---
+.DS_Store
+Thumbs.db
+desktop.ini
