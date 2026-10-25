@@ -26,7 +26,7 @@ Odrzucone od razu: zbiory 2-3 klasowe (np. "organiczne / do recyklingu"), zbiory
 | Co może sprawić kłopot | TrashNet | RealWaste | Garbage Dataset V2 |
 |---|---|---|---|
 | pobranie w Colabie | ✅ 43 MB, jeden link | 657 MB | token Kaggle dla każdej osoby w zespole, ok. 1,1 GB przy każdej nowej sesji Colaba |
-| czas treningu (w notebooku jest ok. 35 treningów) | ✅ ok. 1,8 tys. zdjęć treningowych | ok. 3,3 tys. | ok. 8,6 tys., czyli kilka razy dłużej i ryzyko wyczerpania darmowego limitu GPU w Colabie |
+| czas treningu (w notebooku jest ok. 50 treningów: kandydaci, 3 bramki po 5 powtórzeń, strojenie) | ✅ ok. 1,8 tys. zdjęć treningowych | ok. 3,3 tys. | ok. 8,6 tys., czyli kilka razy dłużej i ryzyko wyczerpania darmowego limitu GPU w Colabie |
 | jednolitość danych | ✅ jeden format i rozmiar, jedno źródło | jeden rozmiar, jedno źródło | różne formaty, rozdzielczości i źródła, ok. 4% zdjęć oznaczonych przez autorów jako odstające |
 | liczba klas | ✅ 6 | 9 (dwie podobne klasy organiczne) | 10 |
 | wiarygodność liczb w źródłach | ✅ liczby z README zgadzają się z plikami | artykuł i strona podają różne liczby | kolejne wersje artykułu podają różne liczby |
@@ -36,6 +36,28 @@ Odrzucone od razu: zbiory 2-3 klasowe (np. "organiczne / do recyklingu"), zbiory
 | klasa bio | ❌ brak | ✅ jest | ✅ jest |
 
 TrashNet wygrywa we wszystkim, co wpływa na **wykonalność** projektu. Przegrywa w dwóch punktach: realizmie zdjęć i braku klasy bio. Oba da się obejść (niżej).
+
+## Zgodność z wytycznymi projektu
+
+Każde wymaganie prowadzącej sprawdziliśmy pod kątem tego, czy TrashNet daje na nie dobrą odpowiedź:
+
+| Wymaganie | Co daje TrashNet | Ocena |
+|---|---|---|
+| dane: pliki graficzne | 2 527 zdjęć JPEG | ✅ |
+| EDA: balans | największa klasa 4,3 razy liczniejsza od najmniejszej (paper 594, trash 137): jest o czym pisać i po co stosować wagi klas | ✅ |
+| EDA: liczba klas | 6 klas, przypisanych do 4 pojemników | ✅ |
+| EDA: jakość danych | konkretne znaleziska: 3 pary identycznych plików w różnych klasach (błędy etykiet), 11 par powtórzonych ujęć tego samego przedmiotu, jedno tło i jedne warunki (mała różnorodność) | ✅ |
+| przetwarzanie wstępne: jak wpłynęło na wynik | zdjęcia mają proporcje 4:3, a sieć przyjmuje kwadrat: rozciąganie zniekształca przedmiot o 1/3, pasy zabierają miejsce, wycinanie ucina 1/4 szerokości. Jest realna różnica do zmierzenia (sekcja 6). Wynik "bez istotnego wpływu" też jest poprawną odpowiedzią | ✅ |
+| augmentacja: jak wpłynęła | mały i jednolity zbiór to sytuacja, w której augmentacja ma najwięcej do zrobienia. Efekt najlepiej widać na własnych zdjęciach z telefonu (sekcja 9.1) | ✅ |
+| strojenie: jak wpłynęło | trening trwa minuty, więc Optuna i weryfikacja na 5 powtórzeniach mieszczą się w jednej sesji Colaba | ✅ |
+| bramki "czy wyniki i GreenAI się poprawiły" | tani trening pozwala na 5 powtórzeń każdego wariantu, więc decyzje bramek są pewniejsze mimo małego zbioru walidacyjnego (ok. 360 zdjęć) | ✅ |
+| GreenAI w porównaniu do samochodu | tanie treningi pozwalają porównać 5 kandydatów (od Random Forest po EfficientNet) i pokazać, ile CO₂ kosztuje każdy etap | ✅ |
+| xAI na przykładzie | jeden przedmiot na jasnym tle: na mapie Grad-CAM od razu widać, czy model patrzy na przedmiot, czy na tło | ✅ |
+| wdrożenie na smartfon | 6 klas, mały model MobileNetV3 w TFLite | ✅ |
+| film w czasie zbliżonym do rzeczywistego | **największe ryzyko:** zdjęcia studyjne, a kamera widzi kuchnię. Plan: nagrywamy na jasnym tle (biała kartka A3, jasny blat), jedno ujęcie na kolorowym tle jako uczciwy test. Jeśli test na własnych zdjęciach wypadnie bardzo słabo, plan B: część własnych zdjęć dokładamy do treningu, a resztę zostawiamy do testu, i opisujemy to jako błędną ścieżkę i poprawkę | ⚠️ ryzyko z planem |
+| błędne ścieżki w dokumentacji | trzy gotowe już teraz (niżej) | ✅ |
+
+**Decyzja ostateczna: TrashNet.** Garbage Dataset V2 lepiej pasuje do filmu, ale kosztuje tokeny Kaggle dla całego zespołu, kilka razy dłuższe treningi (przy 5 powtórzeniach ryzyko wyczerpania darmowego GPU w Colabie) i pracę z niejednolitymi danymi. Przy kryterium "najprzyjemniejsza realizacja zgodna z wytycznymi" ten zysk nie równoważy kosztów, a jedyne realne ryzyko TrashNet (film) ma prosty plan obejścia.
 
 ## Co sprawdziliśmy na prawdziwych danych
 
