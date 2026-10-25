@@ -7,7 +7,7 @@ Projekt zaliczeniowy z przedmiotu *Wdrażanie technik uczenia maszynowego* (WTUM
 | | |
 |---|---|
 | **Zadanie** | klasyfikacja obrazu, 6 klas: `cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash` |
-| **Dane** | [TrashNet](https://huggingface.co/datasets/garythung/trashnet) (licencja MIT) + własne zdjęcia z telefonu |
+| **Dane** | [TrashNet](https://github.com/garythung/trashnet) (oryginalne archiwum, 2 527 zdjęć) + własne zdjęcia z telefonu. Uzasadnienie wyboru: [`docs/przeglad_zbiorow_danych.md`](docs/przeglad_zbiorow_danych.md) |
 | **Model** | transfer learning (MobileNetV3 / EfficientNet), eksport do TFLite |
 | **Aplikacja** | Android (Kotlin, CameraX, LiteRT), klasyfikacja obrazu z kamery w czasie rzeczywistym |
 | **GreenAI** | CodeCarbon (emisja CO₂ treningu w przeliczeniu na jazdę samochodem), rozmiar i czas predykcji modelu |
@@ -29,7 +29,7 @@ TrashCam/
 └── docs/        schemat procesu, zrzuty ekranu, dokumentacja i prezentacja (PDF)
 ```
 
-Zbiór danych **nie trafia do repozytorium** (jest za duży). Notebook pobiera go sam.
+Zbiór danych **nie trafia do repozytorium**. Notebook pobiera go sam z GitHuba autorów (43 MB, bez konta).
 
 ## Jak uruchomić
 
