@@ -6,7 +6,7 @@
 
 ## Wybór w skrócie
 
-Wybraliśmy **TrashNet** (oryginalne archiwum z GitHuba autorów: 2 527 zdjęć, 6 klas). Kryterium było jedno: **najmniej problemów i najprostsza realizacja całego projektu**, od pobrania danych po film z telefonu. TrashNet nie jest najbardziej realistycznym zbiorem, ale ma najmniej rzeczy, które mogą pójść źle, a jego wady da się łatwo obejść i uczciwie opisać.
+Wybraliśmy **TrashNet** (oryginalne archiwum z GitHuba autorów: 2 527 zdjęć, 6 klas). Kryterium było jedno: **najmniej problemów i najprostsza realizacja całego projektu**, od pobrania danych po film z telefonu. Nie zbieramy własnych zdjęć: model uczymy i oceniamy wyłącznie na TrashNet, a działanie w realnych warunkach sprawdzamy testami aplikacji i filmem. TrashNet nie jest najbardziej realistycznym zbiorem, ale ma najmniej rzeczy, które mogą pójść źle, a jego wady da się łatwo obejść i uczciwie opisać.
 
 ## Kandydaci
 
@@ -48,13 +48,13 @@ Każde wymaganie prowadzącej sprawdziliśmy pod kątem tego, czy TrashNet daje 
 | EDA: liczba klas | 6 klas, przypisanych do 4 pojemników | ✅ |
 | EDA: jakość danych | konkretne znaleziska: 3 pary identycznych plików w różnych klasach (błędy etykiet), 11 par powtórzonych ujęć tego samego przedmiotu, jedno tło i jedne warunki (mała różnorodność) | ✅ |
 | przetwarzanie wstępne: jak wpłynęło na wynik | zdjęcia mają proporcje 4:3, a sieć przyjmuje kwadrat: rozciąganie zniekształca przedmiot o 1/3, pasy zabierają miejsce, wycinanie ucina 1/4 szerokości. Jest realna różnica do zmierzenia (sekcja 6). Wynik "bez istotnego wpływu" też jest poprawną odpowiedzią | ✅ |
-| augmentacja: jak wpłynęła | mały i jednolity zbiór to sytuacja, w której augmentacja ma najwięcej do zrobienia. Efekt najlepiej widać na własnych zdjęciach z telefonu (sekcja 9.1) | ✅ |
+| augmentacja: jak wpłynęła | mały i jednolity zbiór to sytuacja, w której augmentacja ma najwięcej do zrobienia. Efekt mierzymy na zbiorze walidacyjnym (bramka 2), a w realnych warunkach sprawdzamy go testami aplikacji na telefonie (sekcja 12) | ✅ |
 | strojenie: jak wpłynęło | trening trwa minuty, więc Optuna i weryfikacja na 5 powtórzeniach mieszczą się w jednej sesji Colaba | ✅ |
 | bramki "czy wyniki i GreenAI się poprawiły" | tani trening pozwala na 5 powtórzeń każdego wariantu, więc decyzje bramek są pewniejsze mimo małego zbioru walidacyjnego (ok. 360 zdjęć) | ✅ |
 | GreenAI w porównaniu do samochodu | tanie treningi pozwalają porównać 5 kandydatów (od Random Forest po EfficientNet) i pokazać, ile CO₂ kosztuje każdy etap | ✅ |
 | xAI na przykładzie | jeden przedmiot na jasnym tle: na mapie Grad-CAM od razu widać, czy model patrzy na przedmiot, czy na tło | ✅ |
 | wdrożenie na smartfon | 6 klas, mały model MobileNetV3 w TFLite | ✅ |
-| film w czasie zbliżonym do rzeczywistego | **największe ryzyko:** zdjęcia studyjne, a kamera widzi kuchnię. Plan: nagrywamy na jasnym tle (biała kartka A3, jasny blat), jedno ujęcie na kolorowym tle jako uczciwy test. Jeśli test na własnych zdjęciach wypadnie bardzo słabo, plan B: część własnych zdjęć dokładamy do treningu, a resztę zostawiamy do testu, i opisujemy to jako błędną ścieżkę i poprawkę | ⚠️ ryzyko z planem |
+| film w czasie zbliżonym do rzeczywistego | **największe ryzyko:** zdjęcia studyjne, a kamera widzi kuchnię. Plan: nagrywamy na jasnym tle (biała kartka A3, jasny blat), jedno ujęcie na kolorowym tle jako uczciwy test. Jeśli testy aplikacji (sekcja 12) wypadną bardzo słabo, plan B: mocniejsza augmentacja jasności, kontrastu i kadrowania (wariant `strong`), a w dokumentacji opis jako błędna ścieżka i poprawka | ⚠️ ryzyko z planem |
 | błędne ścieżki w dokumentacji | trzy gotowe już teraz (niżej) | ✅ |
 
 **Decyzja ostateczna: TrashNet.** Garbage Dataset V2 lepiej pasuje do filmu, ale kosztuje tokeny Kaggle dla całego zespołu, kilka razy dłuższe treningi (przy 5 powtórzeniach ryzyko wyczerpania darmowego GPU w Colabie) i pracę z niejednolitymi danymi. Przy kryterium "najprzyjemniejsza realizacja zgodna z wytycznymi" ten zysk nie równoważy kosztów, a jedyne realne ryzyko TrashNet (film) ma prosty plan obejścia.
@@ -85,8 +85,8 @@ Uruchomiliśmy sekcje 1-5.1 notebooka (pobranie, EDA, czyszczenie, podział, bas
 
 | Wada | Co robimy |
 |---|---|
-| zdjęcia na jasnym, jednolitym tle | film nagrywamy głównie na jasnym tle (biała kartka A3, jasny blat), a jedno ujęcie na kolorowym tle pokazujemy jako uczciwy test. Augmentacja jasności i kontrastu (sekcja 7) oraz test na własnych zdjęciach (sekcja 9.1) pokażą, ile to kosztuje |
-| brak klasy bio | aplikacja obsługuje papier, szkło, metale i tworzywa oraz odpady zmieszane. Brak bio opisujemy jako ograniczenie, a jego dodanie z własnych zdjęć jako możliwe rozszerzenie |
+| zdjęcia na jasnym, jednolitym tle | film nagrywamy głównie na jasnym tle (biała kartka A3, jasny blat), a jedno ujęcie na kolorowym tle pokazujemy jako uczciwy test. Augmentacja jasności i kontrastu (sekcja 7) oraz testy aplikacji na telefonie (sekcja 12) pokażą, ile to kosztuje |
+| brak klasy bio | aplikacja obsługuje papier, szkło, metale i tworzywa oraz odpady zmieszane. Brak bio opisujemy jako ograniczenie, a jego dodanie (np. z RealWaste) jako możliwe rozszerzenie |
 | mała klasa `trash` (137 zdjęć) | wagi klas w treningu, ocena przez macro-F1, kilka ziaren losowości w eksperymentach |
 | mały zbiór | transfer learning z wag ImageNet; dla GreenAI to zaleta, bo każdy trening jest tani |
 
