@@ -6,8 +6,8 @@ Projekt zaliczeniowy z przedmiotu *Wdrażanie technik uczenia maszynowego* (WTUM
 
 | | |
 |---|---|
-| **Zadanie** | klasyfikacja obrazu, 6 klas: `cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash` |
-| **Dane** | [TrashNet](https://huggingface.co/datasets/garythung/trashnet) (licencja MIT) + własne zdjęcia z telefonu |
+| **Zadanie** | klasyfikacja obrazu, 10 klas: `battery`, `biological`, `cardboard`, `clothes`, `glass`, `metal`, `paper`, `plastic`, `shoes`, `trash` |
+| **Dane** | [Garbage Dataset V2](https://arxiv.org/abs/2602.10500) z Kaggle (`sumn2u/garbage-classification-v2`) + własne zdjęcia z telefonu. Uzasadnienie wyboru: [`docs/przeglad_zbiorow_danych.md`](docs/przeglad_zbiorow_danych.md) |
 | **Model** | transfer learning (MobileNetV3 / EfficientNet), eksport do TFLite |
 | **Aplikacja** | Android (Kotlin, CameraX, LiteRT), klasyfikacja obrazu z kamery w czasie rzeczywistym |
 | **GreenAI** | CodeCarbon (emisja CO₂ treningu w przeliczeniu na jazdę samochodem), rozmiar i czas predykcji modelu |
@@ -29,7 +29,7 @@ TrashCam/
 └── docs/        schemat procesu, zrzuty ekranu, dokumentacja i prezentacja (PDF)
 ```
 
-Zbiór danych **nie trafia do repozytorium** (jest za duży). Notebook pobiera go sam.
+Zbiór danych **nie trafia do repozytorium** (jest za duży). Notebook pobiera go sam z Kaggle.
 
 ## Jak uruchomić
 
@@ -37,8 +37,9 @@ Zbiór danych **nie trafia do repozytorium** (jest za duży). Notebook pobiera g
 
 1. Otwórz [`notebooks/TrashCam_trening.ipynb`](notebooks/TrashCam_trening.ipynb) w Google Colab (*Plik → Otwórz notatnik → GitHub*; przy prywatnym repozytorium zaznacz „Uwzględnij repozytoria prywatne”).
 2. *Środowisko wykonawcze → Zmień typ → GPU T4*.
-3. Uruchom komórki po kolei. Własne zdjęcia z telefonu wgraj do `data/moje_zdjecia/<klasa>/`.
-4. Pliki z sekcji 11 (`waste_classifier.tflite`, `labels.txt`, `bin_mapping.json`, `model_info.json`) wrzuć do folderu [`model/`](model/).
+3. Jednorazowo: utwórz token API na Kaggle (*Settings → API*) i dodaj go w Colabie w **Secrets** (ikona klucza) jako `KAGGLE_API_TOKEN` z włączonym *Notebook access*. Każdy w zespole używa własnego tokenu. **Nie wklejaj tokenu do kodu.**
+4. Uruchom komórki po kolei. Własne zdjęcia z telefonu wgraj do `data/moje_zdjecia/<klasa>/`.
+5. Pliki z sekcji 11 (`waste_classifier.tflite`, `labels.txt`, `bin_mapping.json`, `model_info.json`) wrzuć do folderu [`model/`](model/).
 
 ### Aplikacja
 
