@@ -7,7 +7,7 @@ Projekt zaliczeniowy z przedmiotu *Wdrażanie technik uczenia maszynowego* (WTUM
 | | |
 |---|---|
 | **Zadanie** | klasyfikacja obrazu, 6 klas: `cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash` |
-| **Dane** | [TrashNet](https://github.com/garythung/trashnet) (oryginalne archiwum, 2 527 zdjęć). Uzasadnienie wyboru: [`docs/przeglad_zbiorow_danych.md`](docs/przeglad_zbiorow_danych.md) |
+| **Dane** | [TrashNet](https://github.com/garythung/trashnet) (oryginalne archiwum, 2 527 zdjęć) |
 | **Model** | transfer learning (MobileNetV3 / EfficientNet), eksport do TFLite |
 | **Aplikacja** | Android (Kotlin, CameraX, LiteRT), klasyfikacja obrazu z kamery w czasie rzeczywistym |
 | **GreenAI** | CodeCarbon (emisja CO₂ treningu w przeliczeniu na jazdę samochodem), rozmiar i czas predykcji modelu |
