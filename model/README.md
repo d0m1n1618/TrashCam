@@ -13,7 +13,7 @@ Tu trafia wytrenowany model, którego używa aplikacja. Pliki generuje sekcja 11
 
 Aplikacja musi przygotować obraz **dokładnie tak jak w treningu**, inaczej wyniki na telefonie będą gorsze niż w notebooku.
 
-1. Wziąć klatkę z kamery i obrócić ją do pozycji pionowej.
+1. Wziąć klatkę z kamery i ustawić ją poziomo (dłuższy bok poziomo), bo wszystkie zdjęcia TrashNet są poziome.
 2. Zrobić to samo przetwarzanie wstępne co w treningu (pole `preprocessing` w `model_info.json`):
    - `stretch`: rozciągnąć do 224 x 224,
    - `pad`: zachować proporcje i dołożyć czarne pasy do 224 x 224,

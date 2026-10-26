@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrashCam</string>
+    <string name="waiting">Pokaż przedmiot aparatowi</string>
+    <string name="guide_hint">Ustaw przedmiot w ramce</string>
+    <string name="no_camera_permission">Aplikacja potrzebuje dostępu do aparatu. Włącz go w ustawieniach telefonu.</string>
+    <string name="model_missing">Brak plików modelu (%1$s). Wytrenuj model w notebooku (sekcja 11), skopiuj 4 pliki do folderu model/ w repozytorium i zbuduj aplikację ponownie.</string>
+    <string name="camera_error">Nie udało się uruchomić aparatu: %1$s</string>
+    <string name="uncertain">Niepewne: przybliż przedmiot</string>
+    <string name="confidence">Pewność: %1$d%%</string>
+    <string name="others">Inne: %1$s</string>
+    <string name="stats">model: %1$.1f ms | klatka: %2$.1f ms | %3$.1f FPS</string>
+</resources>
