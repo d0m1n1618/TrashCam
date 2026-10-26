@@ -25,10 +25,10 @@ Odrzucone od razu: zbiory 2-3 klasowe (np. "organiczne / do recyklingu"), zbiory
 
 | Co może sprawić kłopot | TrashNet | RealWaste | Garbage Dataset V2 |
 |---|---|---|---|
-| pobranie w Colabie | ✅ 43 MB, jeden link | 657 MB | token Kaggle dla każdej osoby w zespole, ok. 1,1 GB przy każdej nowej sesji Colaba |
+| pobranie w Colabie | ✅ 43 MB, jeden link | 657 MB | ręczne pobranie zipa z Kaggle (ok. 1,1 GB lub więcej) i wgranie na Google Drive |
 | czas treningu (w notebooku jest ok. 50 treningów: kandydaci, 3 bramki po 5 powtórzeń, strojenie) | ✅ ok. 1,8 tys. zdjęć treningowych | ok. 3,3 tys. | ok. 8,6 tys., czyli kilka razy dłużej i ryzyko wyczerpania darmowego limitu GPU w Colabie |
 | jednolitość danych | ✅ jeden format i rozmiar, jedno źródło | jeden rozmiar, jedno źródło | różne formaty, rozdzielczości i źródła, ok. 4% zdjęć oznaczonych przez autorów jako odstające |
-| liczba klas | ✅ 6 | 9 (dwie podobne klasy organiczne) | 10 |
+| liczba klas | ✅ 6 | 9 (dwie podobne klasy organiczne) | 10, w tym klasy wymagające osobnej obsługi w aplikacji (baterie, ubrania, buty) |
 | wiarygodność liczb w źródłach | ✅ liczby z README zgadzają się z plikami | artykuł i strona podają różne liczby | kolejne wersje artykułu podają różne liczby |
 | czytelność wyjaśnialności (Grad-CAM) | ✅ jeden przedmiot na jasnym tle, łatwo ocenić, czy model patrzy na przedmiot | przedmioty przemieszane, trudniej ocenić | zależnie od zdjęcia |
 | porównanie z literaturą | ✅ jeden z najczęściej używanych zbiorów odpadów | jeden artykuł autorów | jeden artykuł autorów |
@@ -57,7 +57,7 @@ Każde wymaganie prowadzącej sprawdziliśmy pod kątem tego, czy TrashNet daje 
 | film w czasie zbliżonym do rzeczywistego | **największe ryzyko:** zdjęcia studyjne, a kamera widzi kuchnię. Plan: nagrywamy na jasnym tle (biała kartka A3, jasny blat), jedno ujęcie na kolorowym tle jako uczciwy test. Jeśli testy aplikacji (sekcja 12) wypadną bardzo słabo, plan B: mocniejsza augmentacja jasności, kontrastu i kadrowania (wariant `strong`), a w dokumentacji opis jako błędna ścieżka i poprawka | ⚠️ ryzyko z planem |
 | błędne ścieżki w dokumentacji | trzy gotowe już teraz (niżej) | ✅ |
 
-**Decyzja ostateczna: TrashNet.** Garbage Dataset V2 lepiej pasuje do filmu, ale kosztuje tokeny Kaggle dla całego zespołu, kilka razy dłuższe treningi (przy 5 powtórzeniach ryzyko wyczerpania darmowego GPU w Colabie) i pracę z niejednolitymi danymi. Przy kryterium "najprzyjemniejsza realizacja zgodna z wytycznymi" ten zysk nie równoważy kosztów, a jedyne realne ryzyko TrashNet (film) ma prosty plan obejścia.
+**Decyzja ostateczna: TrashNet.** Garbage Dataset V2 lepiej pasuje do filmu, bo ma zdjęcia z telefonów na domowych tłach. Jest jednak wyraźnie bardziej rozbudowany: 10 klas zamiast 6, w tym baterie, ubrania i buty, które wymagają osobnej obsługi w aplikacji ("nie do kosza"). Do tego kilka razy dłuższe treningi i niejednolite dane z różnych źródeł. **Świadomie akceptujemy, że na obrazie z kamery model wytrenowany na TrashNet będzie działał gorzej niż na zbiorze testowym**, w zamian za znacznie prostszą realizację. Ten spadek pokażemy i opiszemy w testach aplikacji (sekcja 12) i we wnioskach.
 
 ## Co sprawdziliśmy na prawdziwych danych
 
