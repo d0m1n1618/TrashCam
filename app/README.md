@@ -8,7 +8,7 @@ Aplikacja TrashCam na Androida. Tu będzie projekt Android Studio.
 |---|---|
 | język | Kotlin |
 | kamera | CameraX (`Preview` + `ImageAnalysis`, klatki w formacie RGBA_8888) |
-| model | LiteRT (dawniej TensorFlow Lite), plik z folderu [`../model/`](../model/) skopiowany do `app/src/main/assets/` |
+| model | ONNX Runtime dla Androida, plik `waste_classifier.onnx` z folderu [`../model/`](../model/) |
 | ekran | podgląd z kamery, klasa, pewność [%], kolor pojemnika, czas predykcji [ms], FPS |
 
 Model musi dostawać obraz przygotowany według umowy z [`../model/README.md`](../model/README.md).
