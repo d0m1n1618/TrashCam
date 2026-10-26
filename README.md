@@ -7,7 +7,7 @@ Projekt zaliczeniowy z przedmiotu *Wdrażanie technik uczenia maszynowego* (WTUM
 | | |
 |---|---|
 | **Zadanie** | klasyfikacja obrazu, 6 klas: `cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash` |
-| **Dane** | [TrashNet](https://huggingface.co/datasets/garythung/trashnet) (licencja MIT) + własne zdjęcia z telefonu |
+| **Dane** | [TrashNet](https://github.com/garythung/trashnet) (oryginalne archiwum, 2 527 zdjęć) |
 | **Model** | transfer learning (MobileNetV3 / EfficientNet), eksport do TFLite |
 | **Aplikacja** | Android (Kotlin, CameraX, LiteRT), klasyfikacja obrazu z kamery w czasie rzeczywistym |
 | **GreenAI** | CodeCarbon (emisja CO₂ treningu w przeliczeniu na jazdę samochodem), rozmiar i czas predykcji modelu |
@@ -29,7 +29,7 @@ TrashCam/
 └── docs/        schemat procesu, zrzuty ekranu, dokumentacja i prezentacja (PDF)
 ```
 
-Zbiór danych **nie trafia do repozytorium** (jest za duży). Notebook pobiera go sam.
+Zbiór danych **nie trafia do repozytorium**. Notebook pobiera go sam z GitHuba autorów (43 MB, bez konta).
 
 ## Jak uruchomić
 
@@ -37,7 +37,7 @@ Zbiór danych **nie trafia do repozytorium** (jest za duży). Notebook pobiera g
 
 1. Otwórz [`notebooks/TrashCam_trening.ipynb`](notebooks/TrashCam_trening.ipynb) w Google Colab (*Plik → Otwórz notatnik → GitHub*; przy prywatnym repozytorium zaznacz „Uwzględnij repozytoria prywatne”).
 2. *Środowisko wykonawcze → Zmień typ → GPU T4*.
-3. Uruchom komórki po kolei. Własne zdjęcia z telefonu wgraj do `data/moje_zdjecia/<klasa>/`.
+3. Uruchom komórki po kolei.
 4. Pliki z sekcji 11 (`waste_classifier.tflite`, `labels.txt`, `bin_mapping.json`, `model_info.json`) wrzuć do folderu [`model/`](model/).
 
 ### Aplikacja
@@ -65,9 +65,9 @@ Opis w [`app/README.md`](app/README.md).
 | Tydzień | Cel |
 |---|---|
 | 1 | wprowadzenie, wybór tematu |
-| 2 | dane, EDA, podział; zbieranie własnych zdjęć telefonem |
+| 2 | dane, EDA, podział; przygotowanie Android Studio i telefonu |
 | 3 | baseline, przetwarzanie wstępne, augmentacja; start aplikacji |
-| 4 | strojenie, ostateczny model, test na własnych zdjęciach |
+| 4 | strojenie, ostateczny model, ewaluacja na zbiorze testowym |
 | 5 | xAI, eksport TFLite, model w aplikacji |
 | 6 | testy aplikacji, film, dokumentacja, próba prezentacji |
 | 7 | prezentacje (10 min, każdy mówi o swojej części) |
