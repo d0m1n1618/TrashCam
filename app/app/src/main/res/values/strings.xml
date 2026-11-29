@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrashCam</string>
+    <string name="focus_square_description">Kwadrat ostrości: obszar kadru, który ocenia model.</string>
+
+    <string name="loading">Wczytuję model…</string>
+    <string name="result_bin">pojemnik %1$s · %2$s</string>
+    <string name="result_unknown">Nie rozpoznano</string>
+    <string name="result_unknown_hint">pewność poniżej %1$d%%</string>
+    <string name="stats_line">model %1$.0f ms · %2$.1f kl./s</string>
+
+    <string name="permission_needed">TrashCam ocenia odpady na żywym obrazie z aparatu, więc potrzebuje dostępu do kamery. Zdjęcia nie są nigdzie wysyłane.</string>
+    <string name="permission_grant">Zezwól</string>
+    <string name="permission_settings">Otwórz ustawienia</string>
+    <string name="error_camera">Nie udało się uruchomić aparatu: %1$s</string>
+    <string name="error_no_model">Brak plików modelu (waste_classifier.onnx, labels.txt, bin_mapping.json). Skopiuj je z sekcji 11 notebooka do folderu model/ i zbuduj aplikację ponownie.</string>
+    <string name="error_model">Nie udało się wczytać modelu: %1$s</string>
+</resources>

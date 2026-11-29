@@ -1,0 +1,45 @@
+{
+  "format": "onnx",
+  "input_name": "input",
+  "output_name": "probs",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_layout": "NHWC (wiersze, kolumny, kanały RGB)",
+  "input_dtype": "float32",
+  "input_range": "0-255 (bez dzielenia)",
+  "output": "prawdopodobieństwa klas",
+  "preprocessing": "stretch",
+  "classes_in_output_order": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "variant": "float32",
+  "built_into_model": [
+    "normalizacja ImageNet"
+  ],
+  "config": {
+    "backbone": "MobileNetV3Large",
+    "resize_mode": "stretch",
+    "augment": "none",
+    "lr": 0.002069420022928872,
+    "batch_size": 16,
+    "dropout": 0.0,
+    "optimizer": "adam",
+    "unfreeze": 4,
+    "epochs": 50,
+    "ft_epochs": 30,
+    "patience": 5,
+    "imagenet_match": "none",
+    "weak_aug": "none",
+    "weak_class": "",
+    "oversample": 1
+  }
+}

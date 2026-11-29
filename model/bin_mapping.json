@@ -1,0 +1,27 @@
+{
+  "paper": {
+    "frakcja": "Papier",
+    "pojemnik": "niebieski"
+  },
+  "cardboard": {
+    "frakcja": "Papier (karton)",
+    "pojemnik": "niebieski"
+  },
+  "glass": {
+    "frakcja": "Szkło",
+    "pojemnik": "zielony lub biały",
+    "uwaga": "biały: szkło bezbarwne, zielony: szkło kolorowe"
+  },
+  "metal": {
+    "frakcja": "Metale i tworzywa sztuczne",
+    "pojemnik": "żółty"
+  },
+  "plastic": {
+    "frakcja": "Metale i tworzywa sztuczne",
+    "pojemnik": "żółty"
+  },
+  "trash": {
+    "frakcja": "Odpady zmieszane",
+    "pojemnik": "czarny"
+  }
+}
